@@ -38,7 +38,6 @@ const events = ref<Event[]>([
   }
 ])
 </script>
-
 <template>
   <div class="home">
 <EventCard v-for="event in events" :key="event.id" :event="event"></EventCard>
@@ -50,4 +49,5 @@ const events = ref<Event[]>([
   flex-direction: column;
   align-items: center;
 }
+
 </style>
