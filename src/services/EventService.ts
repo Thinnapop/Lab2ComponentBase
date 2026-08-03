@@ -16,8 +16,8 @@ const studentAPI = axios.create({
     }
 })
 export default {
-    getEvents(){
-        return apiClient.get('')
+    getEvents(perPage:number, page:number){
+        return apiClient.get('?_limit=' +perPage+ '&_page=' + page)
     },
     getEvent(id:number){
         return apiClient.get('/'+id)

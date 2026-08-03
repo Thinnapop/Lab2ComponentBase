@@ -7,7 +7,7 @@ import { RouterLink, RouterView } from 'vue-router'
     <header>
       <div class="wrapper">
         <nav>
-          <RouterLink :to="{name: 'home'}">Home</RouterLink> | 
+          <RouterLink :to="{name: 'event-list-view'}">Home</RouterLink> | 
           <RouterLink :to="{name: 'about' }">About</RouterLink>
         </nav>
       </div>
