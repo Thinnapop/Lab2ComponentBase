@@ -5,19 +5,24 @@ defineProps<{
 }>()
 </script>
 <template>
-  <div class="event-class">
     <div class="event-class">
-      <div class="event-card">
-        <h2>{{ event.title }}</h2>
-        <span>@{{ event.time }} on {{ event.date }}</span>
-      </div>
+      <RouterLink class="event-link" :to="{name:'event-detail-view',params:{id:event.id}}">
+        <div class="event-card">
+          <h2>{{ event.title }}</h2>
+          <span>@{{ event.time }} on {{ event.date }}</span>
+          <span>@{{ event.category }} on {{ event.organizer }}</span>
+        </div>
+      </RouterLink>
     </div>
-  </div>
 </template>
 <style scoped>
 .event-class{
   display: flex;
   justify-content: center;
+}
+.event-link{
+  text-decoration: none;
+  color:#2c3e50;
 }
 .event-card{
   padding: 20px;
