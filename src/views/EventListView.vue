@@ -1,36 +1,25 @@
 <script setup lang="ts">
 import EventCard from '@/components/EventCard.vue';
 import type { Event } from '@/types';
-import { ref, onMounted, watch , watchEffect, computed} from 'vue'
+import { ref, onMounted, watch, computed } from 'vue'
 import EventService from '@/services/EventService'
-const event = ref<Event | null >(null)
-const totalEvents = ref<number>(0)
+
 const props = defineProps({
   page: {
     type: Number,
     default: 1
+  },
+  limit: {
+    type: Number,
+    default: 3
   }
 })
 
-const page = computed(()=> props.page)
-onMounted(()=>{
-    watchEffect(()=>{
-        event.value = null
-        EventService.getEvents(2,page.value)
-        .then((response)=>{
-            event.value = response.data
-        })
-    })
-    })
-const hasNextPage = computed(()=>{
-  const totalPages = Math.ceil(totalEvents.value / 2)
-  return page.value < totalPages
-})
-
 const events = ref<Event[]>([])
+const totalEvents = ref<number>(0)
 
 function fetchEvents() {
-  EventService.getEvents(3, props.page)
+  EventService.getEvents(props.limit, props.page)
     .then((response) => {
       events.value = response.data
       totalEvents.value = response.headers['x-total-count']
@@ -41,26 +30,37 @@ function fetchEvents() {
 }
 
 onMounted(fetchEvents)
-watch(() => props.page, fetchEvents)
+
+
+const hasNextPage = computed(() => {
+  const totalPages = Math.ceil(totalEvents.value / props.limit)
+  return props.page < totalPages
+})
 </script>
 <template>
   <div class="home">
-<EventCard v-for="event in events" :key="event.id" :event="event"></EventCard>
-</div>
+    <EventCard v-for="event in events" :key="event.id" :event="event"></EventCard>
+  </div>
   <div class="pagination">
-  <RouterLink :to="{name:'event-list-view', query:{page: page-1}}"
-  rel = "prev" v-if="page != 1"> Prev Page</RouterLink>
-  <RouterLink :to="{name: 'event-list-view', query:{page:page+1}}" rel="next" v-if="hasNextPage"> Next Page</RouterLink>
-  
-</div>
+    <RouterLink :to="{ name: 'event-list-view', query: { page: page - 1, limit } }"
+      rel="prev" v-if="page != 1">Prev Page</RouterLink>
+    <RouterLink :to="{ name: 'event-list-view', query: { page: page + 1, limit } }"
+      rel="next" v-if="hasNextPage">Next Page</RouterLink>
+  </div>
+  <div class="page-size">
+    Events per page:
+    <RouterLink :to="{ name: 'event-list-view', query: { page: 1, limit: 1 } }">1</RouterLink>
+    <RouterLink :to="{ name: 'event-list-view', query: { page: 1, limit: 2 } }">2</RouterLink>
+    <RouterLink :to="{ name: 'event-list-view', query: { page: 1, limit: 3 } }">3</RouterLink>
+  </div>
 </template>
 <style scoped>
-.events{
+.events {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-.pagination{
+.pagination {
   display: flex;
   width: 290px;
   margin: 0 auto;
@@ -69,11 +69,5 @@ watch(() => props.page, fetchEvents)
   flex: 1;
   text-decoration: none;
   color: #2c3e50;
-}
-#page-prev{
-  text-align: left;
-}
-#page-next{
-  text-align: right;
 }
 </style>
