@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import EventCard from '@/components/EventCard.vue';
 import type { Event } from '@/types';
-import { ref, onMounted, watch, computed } from 'vue'
+import { ref, onMounted, watchEffect, computed } from 'vue'
+import { useRouter } from 'vue-router'
+import 'nprogress/nprogress.css'
 import EventService from '@/services/EventService'
+
+const router = useRouter()
 
 const props = defineProps({
   page: {
@@ -18,18 +22,19 @@ const props = defineProps({
 const events = ref<Event[]>([])
 const totalEvents = ref<number>(0)
 
-function fetchEvents() {
-  EventService.getEvents(props.limit, props.page)
-    .then((response) => {
-      events.value = response.data
-      totalEvents.value = response.headers['x-total-count']
-    })
-    .catch((error) => {
-      console.error('There was an error!', error)
-    })
-}
-
-onMounted(fetchEvents)
+onMounted(() => {
+  events.value = []
+  watchEffect(() => {
+    EventService.getEvents(props.limit, props.page)
+      .then((response) => {
+        events.value = response.data
+        totalEvents.value = response.headers['x-total-count']
+      })
+      .catch(() => {
+        router.push({ name: 'network-error-view' })
+      })
+  })
+})
 
 
 const hasNextPage = computed(() => {

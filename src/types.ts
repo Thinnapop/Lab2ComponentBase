@@ -9,3 +9,6 @@ export interface Event {
     petAllowed: boolean
     organizer:string
 }
+export interface MessageState{
+  message: string
+}
