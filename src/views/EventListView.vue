@@ -5,7 +5,6 @@ import { ref, onMounted, watchEffect, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import 'nprogress/nprogress.css'
 import EventService from '@/services/EventService'
-
 const router = useRouter()
 
 const props = defineProps({
