@@ -11,9 +11,9 @@ const {event} = storeToRefs(store)
     <nav>
       <RouterLink :to="{ name: 'event-detail-view' }">Details</RouterLink>
       |
-      <RouterLink :to="{ name: 'event-register-view', params: { id } }">Register</RouterLink>
+      <RouterLink :to="{ name: 'event-register-view', params: { id: event.id } }">Register</RouterLink>
       |
-      <RouterLink :to="{ name: 'event-edit-view', params: { id } }">Edit</RouterLink>
+      <RouterLink :to="{ name: 'event-edit-view', params: { id: event.id } }">Edit</RouterLink>
     </nav>
     <RouterView :event="event" />
   </div>
