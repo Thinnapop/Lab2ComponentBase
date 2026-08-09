@@ -17,19 +17,24 @@ const event = ref({
 })
 </script>
 <template>
-  <div class="event-class">
     <div class="event-class">
-      <div class="event-card">
-        <h2>{{ event.title }}</h2>
-        <span>@{{ event.time }} on {{ event.date }}</span>
-      </div>
+      <RouterLink class="event-link" :to="{name:'event-detail-view',params:{id:event.id}}">
+        <div class="cursor-pointer border border-gray-600 p-200[20px] w-[250px] mb-[18px] hover:scale1-1 hover:shadow=sp">
+          <h2>{{ event.title }}</h2>
+          <span>@{{ event.time }} on {{ event.date }}</span>
+          <span>@{{ event.category }} on {{ event.organizer }}</span>
+        </div>
+      </RouterLink>
     </div>
-  </div>
 </template>
 <style scoped>
 .event-class{
   display: flex;
   justify-content: center;
+}
+.event-link{
+  text-decoration: none;
+  color:#2c3e50;
 }
 .event-card{
   padding: 20px;
