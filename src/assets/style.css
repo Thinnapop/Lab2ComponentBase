@@ -1,15 +1,17 @@
 @import "tailwindcss";
+
 @theme {
     --shadow-sp: 0 3px 12px 0 rgba(0, 0, 0, 0.2);
     --font-sans: Avenir, Helvetica, Arial, sans-serif;
     --animate-fade: yellowFade 3s ease-in-out;
-    --pagination- @keyframes yellowFade {
-        from {
-            background-color: yellow;
-        }
-        to {
-            background-color: transparent;
-        }
+}
+
+@keyframes yellowFade {
+    from {
+        background-color: yellow;
+    }
+    to {
+        background-color: transparent;
     }
 }
 
@@ -18,7 +20,7 @@ h1 {
 }
 
 .pagination {
-    @apply flex-auto w-[290] m-[0 auto]
+    @apply flex w-[290px] mx-auto;
 }
 
 .pagination a {
