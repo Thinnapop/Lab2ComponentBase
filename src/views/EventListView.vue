@@ -58,15 +58,3 @@ const hasNextPage = computed(() => {
     <RouterLink :to="{ name: 'event-list-view', query: { page: 1, limit: 3 } }">3</RouterLink>
   </div>
 </template>
-<style scoped>
-.pagination {
-  display: flex;
-  width: 290px;
-  margin: 0 auto;
-}
-.pagination a {
-  flex: 1;
-  text-decoration: none;
-  color: #2c3e50;
-}
-</style>
