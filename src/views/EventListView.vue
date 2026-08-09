@@ -42,7 +42,7 @@ const hasNextPage = computed(() => {
 })
 </script>
 <template>
-  <div class="home">
+  <div class="flex flex-col items-center">
     <EventCard v-for="event in events" :key="event.id" :event="event"></EventCard>
   </div>
   <div class="pagination">
@@ -59,11 +59,6 @@ const hasNextPage = computed(() => {
   </div>
 </template>
 <style scoped>
-.events {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
 .pagination {
   display: flex;
   width: 290px;
